@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Sinh Nhật!</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      --accent: #ff9f1c;
+      --accent-2: #ff4e50;
+      --accent-3: #f9d423;
+      --text-light: #f7f7f7;
+      --max-width: min(900px, 90vw);
+      font-size: clamp(16px, 1.5vw, 20px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-gradient);
+      overflow: hidden;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      width: var(--max-width);
+      padding: clamp(2rem, 4vw, 4rem);
+      border-radius: 32px;
+      background: rgba(15, 32, 39, 0.65);
+      backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
+      margin-bottom: clamp(1.5rem, 3vw, 3rem);
+      animation: glow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0.7));
+      }
+      50% {
+        filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.8));
+      }
+    }
+
+    .message {
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      line-height: 1.6;
+      font-size: clamp(1.05rem, 2vw, 1.4rem);
+      margin: 0 auto clamp(2rem, 3vw, 3.5rem);
+      max-width: 60ch;
+      animation: fade-up 1s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .message strong {
+      color: var(--accent-3);
+    }
+
+    @keyframes fade-up {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 2.5rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: 0 12px 25px rgba(255, 79, 80, 0.45);
+      cursor: pointer;
+      margin: 0 auto;
+      position: relative;
+      z-index: 3;
+    }
+
+    .button:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 18px 35px rgba(255, 79, 80, 0.55);
+    }
+
+    .button svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .balloons {
+      position: absolute;
+      inset: -20vh -10vw auto;
+      width: 120%;
+      height: 120%;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 1;
+    }
+
+    .balloon {
+      position: absolute;
+      width: clamp(60px, 12vw, 110px);
+      aspect-ratio: 3 / 4;
+      border-radius: 50% 50% 45% 45%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), transparent 55%),
+                  radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2), transparent 65%),
+                  linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent 60%),
+                  var(--accent);
+      box-shadow: inset 0 -12px 30px rgba(0, 0, 0, 0.25);
+      animation: float 12s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      inset: auto 50% -60px 50%;
+      width: 2px;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.6);
+      transform: translateX(-50%);
+    }
+
+    .balloon:nth-child(2) {
+      left: 10%;
+      animation-delay: -3s;
+      background-color: var(--accent-2);
+    }
+
+    .balloon:nth-child(3) {
+      right: 10%;
+      animation-delay: -6s;
+      background-color: #30cfd0;
+    }
+
+    .balloon:nth-child(4) {
+      left: 45%;
+      animation-delay: -9s;
+      background-color: #ff86c8;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(15px) rotate(-2deg);
+      }
+      50% {
+        transform: translateY(-15px) rotate(2deg);
+      }
+      100% {
+        transform: translateY(15px) rotate(-2deg);
+      }
+    }
+
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+      animation: sparkle 5s linear infinite;
+    }
+
+    @keyframes sparkle {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      5%, 15% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-40px) scale(0.8);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-80px) scale(0.6);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .scene {
+        padding: 2rem;
+      }
+
+      .balloons {
+        inset: -30vh -30vw auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="scene">
+    <div class="balloons">
+      <div class="balloon"></div>
+      <div class="balloon"></div>
+      <div class="balloon"></div>
+      <div class="balloon"></div>
+    </div>
+    <div class="sparkles" aria-hidden="true"></div>
+    <h1>Chúc Mừng Sinh Nhật!</h1>
+    <p class="message">
+      Mong rằng ngày đặc biệt này tràn ngập <strong>niềm vui</strong>,
+      <strong>tiếng cười</strong> và những khoảnh khắc đáng nhớ. Chúc bạn
+      luôn mạnh khỏe, hạnh phúc và đạt được mọi ước mơ của mình!
+    </p>
+    <button class="button" id="play-melody">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-6z" />
+      </svg>
+      Phát Giai Điệu
+    </button>
+  </div>
+
+  <audio id="melody" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2021/09/30/audio_0e90373f3c.mp3?filename=happy-birthday-113363.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const particleCount = 220;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createParticle() {
+      const colors = ['#ff4e50', '#f9d423', '#1dd3b0', '#6c63ff', '#ffe066'];
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        size: Math.random() * 8 + 4,
+        speedX: Math.random() * 2 - 1,
+        speedY: Math.random() * 4 + 3,
+        rotation: Math.random() * 360,
+        rotationSpeed: Math.random() * 6 - 3,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(createParticle());
+      }
+    }
+
+    function updateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.rotation += p.rotationSpeed;
+
+        if (p.y > canvas.height + 20) {
+          Object.assign(p, createParticle(), { y: -20 });
+        }
+
+        drawParticle(p);
+      });
+      requestAnimationFrame(updateParticles);
+    }
+
+    function drawParticle(particle) {
+      ctx.save();
+      ctx.translate(particle.x, particle.y);
+      ctx.rotate((particle.rotation * Math.PI) / 180);
+      ctx.fillStyle = particle.color;
+      ctx.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size);
+      ctx.restore();
+    }
+
+    initParticles();
+    updateParticles();
+
+    const sparklesContainer = document.querySelector('.sparkles');
+    const sparkleCount = 40;
+
+    for (let i = 0; i < sparkleCount; i++) {
+      const sparkle = document.createElement('span');
+      const delay = Math.random() * 4;
+      sparkle.style.left = Math.random() * 100 + '%';
+      sparkle.style.top = Math.random() * 100 + '%';
+      sparkle.style.animationDelay = `${delay}s`;
+      sparkle.style.animationDuration = `${Math.random() * 3 + 2}s`;
+      sparklesContainer.appendChild(sparkle);
+    }
+
+    const melodyButton = document.getElementById('play-melody');
+    const audio = document.getElementById('melody');
+    let isPlaying = false;
+
+    melodyButton.addEventListener('click', async () => {
+      try {
+        if (!isPlaying) {
+          await audio.play();
+          melodyButton.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 4h4v16H6zm8 0h4v16h-4z" />
+            </svg>
+            Tạm Dừng`;
+        } else {
+          audio.pause();
+          melodyButton.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-6z" />
+            </svg>
+            Phát Giai Điệu`;
+        }
+        isPlaying = !isPlaying;
+      } catch (error) {
+        console.error('Không thể phát âm thanh:', error);
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      isPlaying = false;
+      melodyButton.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-6z" />
+        </svg>
+        Phát Giai Điệu`;
+    });
+  </script>
+</body>
+</html>
